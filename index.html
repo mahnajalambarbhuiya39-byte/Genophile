@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genophile — AI Image Studio</title>
+<meta name="description" content="Genophile is a professional AI image generation studio for creating images from your ideas.">
+<style>
+:root{
+  --bg:#070812;--panel:#101322;--panel2:#15192b;--text:#f7f8ff;--muted:#a6abc0;
+  --line:rgba(255,255,255,.09);--accent:#8b5cf6;--accent2:#22d3ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;background:
+radial-gradient(circle at 15% 10%,rgba(139,92,246,.18),transparent 30%),
+radial-gradient(circle at 85% 20%,rgba(34,211,238,.12),transparent 28%),var(--bg);
+color:var(--text);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line);backdrop-filter:blur(18px);position:sticky;top:0;z-index:10;background:rgba(7,8,18,.72)}
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px}.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:28px;font-size:14px}nav a:hover{color:white}
+.btn{border:0;border-radius:12px;padding:12px 18px;color:white;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--accent),#6d4be8);box-shadow:0 8px 30px rgba(139,92,246,.2);transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(139,92,246,.35)}
+.hero{text-align:center;padding:105px 20px 55px;position:relative}
+.badge{display:inline-flex;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:#c9cbe0;background:rgba(255,255,255,.04);font-size:12px;margin-bottom:20px;animation:float 4s ease-in-out infinite}
+h1{font-size:clamp(46px,8vw,92px);line-height:.96;letter-spacing:-5px;max-width:900px;margin:auto}
+.gradient{background:linear-gradient(90deg,#fff,#a78bfa,#67e8f9);-webkit-background-clip:text;color:transparent}
+.hero p{max-width:650px;margin:25px auto;color:var(--muted);font-size:18px;line-height:1.7}
+.studio{width:min(1050px,92%);margin:30px auto 100px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 35px 100px rgba(0,0,0,.35);animation:rise .8s ease both}
+textarea{width:100%;min-height:150px;background:#0b0e1b;border:1px solid var(--line);border-radius:17px;color:white;padding:20px;font-size:16px;outline:none;resize:vertical}
+textarea:focus{border-color:rgba(139,92,246,.7);box-shadow:0 0 0 4px rgba(139,92,246,.08)}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;margin-top:12px}
+select,.upload{background:#0b0e1b;border:1px solid var(--line);color:#dfe2f3;border-radius:12px;padding:13px}
+.upload{display:flex;align-items:center;justify-content:center;cursor:pointer}
+input[type=file]{display:none}
+.output{margin-top:16px;min-height:300px;border-radius:18px;border:1px dashed var(--line);display:grid;place-items:center;overflow:hidden;background:#0b0e1b}
+.output img{width:100%;height:auto;display:none;object-fit:cover}
+.placeholder{text-align:center;color:var(--muted);padding:40px}.placeholder b{display:block;color:#e8e9f4;font-size:18px;margin-bottom:7px}
+.features{width:min(1050px,92%);margin:0 auto 100px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:26px;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:18px;transition:.3s}.card:hover{transform:translateY(-5px);border-color:rgba(139,92,246,.35)}
+.icon{font-size:25px;margin-bottom:18px}.card h3{margin-bottom:8px}.card p{color:var(--muted);line-height:1.6;font-size:14px}
+footer{border-top:1px solid var(--line);padding:35px 6%;color:var(--muted);display:flex;justify-content:space-between;font-size:13px}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-5px)}}
+@media(max-width:720px){nav a{display:none}.hero{padding-top:75px}h1{letter-spacing:-3px}.controls{grid-template-columns:1fr 1fr}.controls .btn{grid-column:1/-1}.features{grid-template-columns:1fr}footer{display:block;text-align:center}footer div{margin-top:8px}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">geno<span>phile</span></div>
+  <div><a href="#studio">Studio</a><a href="#features">Features</a><button class="btn" onclick="document.querySelector('#prompt').focus()">Create</button></div>
+</nav>
+
+<section class="hero">
+  <div class="badge">✦ PROFESSIONAL AI IMAGE STUDIO</div>
+  <h1>Turn imagination into <span class="gradient">images.</span></h1>
+  <p>Genophile helps you create stunning visuals from simple prompts — portraits, landscapes, products, concepts, characters and more.</p>
+</section>
+
+<section class="studio" id="studio">
+  <textarea id="prompt" placeholder="Describe the image you want... e.g. A cinematic 3D city floating above the clouds at sunset, ultra detailed"></textarea>
+  <div class="controls">
+    <select id="style"><option>Professional</option><option>Photorealistic</option><option>3D Cartoon</option><option>Cinematic</option><option>Anime</option><option>Illustration</option></select>
+    <select id="ratio"><option>1:1 Square</option><option>16:9 Landscape</option><option>9:16 Portrait</option></select>
+    <label class="upload">＋ Reference image<input id="file" type="file" accept="image/*"></label>
+    <button class="btn" id="generate">Generate</button>
+  </div>
+  <div class="output" id="output">
+    <div class="placeholder" id="placeholder"><b>Your creation will appear here</b>Enter a prompt and press Generate.</div>
+    <img id="preview" alt="Generated image preview">
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="card"><div class="icon">✦</div><h3>Any visual idea</h3><p>Create portraits, product concepts, environments, posters, characters and creative scenes from text.</p></div>
+  <div class="card"><div class="icon">◈</div><h3>Professional controls</h3><p>Choose visual style and aspect ratio, then add a reference image when you want more control.</p></div>
+  <div class="card"><div class="icon">⚡</div><h3>Fast workflow</h3><p>A clean, responsive interface designed for quick experimentation on both desktop and mobile.</p></div>
+</section>
+
+<footer><div>© 2026 Genophile</div><div>AI Image Creation Studio</div></footer>
+
+<script>
+const generate = document.getElementById('generate');
+const prompt = document.getElementById('prompt');
+const preview = document.getElementById('preview');
+const placeholder = document.getElementById('placeholder');
+const file = document.getElementById('file');
+
+file.addEventListener('change', e => {
+  const f=e.target.files[0]; if(!f) return;
+  preview.src=URL.createObjectURL(f); preview.style.display='block'; placeholder.style.display='none';
+});
+
+generate.addEventListener('click', async () => {
+  const text=prompt.value.trim();
+  if(!text){prompt.focus(); return;}
+  generate.disabled=true; generate.textContent='Creating…';
+  placeholder.style.display='block';
+  placeholder.innerHTML='<b>Generating your concept…</b>This demo is ready to connect to your image-generation API.';
+  preview.style.display='none';
+
+  // Replace this demo section with your backend/API request.
+  // Example payload:
+  // POST /api/generate { prompt, style, ratio }
+  await new Promise(r=>setTimeout(r,900));
+
+  const canvas=document.createElement('canvas');
+  canvas.width=1024; canvas.height=1024;
+  const ctx=canvas.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,1024,1024);
+  g.addColorStop(0,'#17132e'); g.addColorStop(.5,'#31205d'); g.addColorStop(1,'#062a35');
+  ctx.fillStyle=g; ctx.fillRect(0,0,1024,1024);
+  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.font='700 42px system-ui';
+  ctx.fillText('GENOPHILE',60,100);
+  ctx.fillStyle='rgba(255,255,255,.65)'; ctx.font='28px system-ui';
+  const words=text.length>65?text.slice(0,65)+'…':text;
+  ctx.fillText(words,60,900);
+  preview.src=canvas.toDataURL('image/png'); preview.style.display='block'; placeholder.style.display='none';
+  generate.disabled=false; generate.textContent='Generate';
+});
+</script>
+</body>
+</html>
